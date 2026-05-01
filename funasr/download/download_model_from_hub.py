@@ -93,6 +93,10 @@ def download_from_ms(**kwargs):
         from funasr.utils.dynamic_import import import_module_from_path
 
         model_code = kwargs.get("remote_code", "model")
+        if not os.path.isabs(model_code):
+            if model_code.startswith("./"):
+                model_code = model_code[2:]
+            model_code = os.path.join(model_or_path, model_code)
         import_module_from_path(model_code)
 
         # from funasr.register import tables
@@ -161,6 +165,15 @@ def download_from_hf(**kwargs):
         from funasr.utils.install_model_requirements import install_requirements
 
         install_requirements(requirements)
+    if kwargs.get("trust_remote_code", False):
+        from funasr.utils.dynamic_import import import_module_from_path
+
+        model_code = kwargs.get("remote_code", "model")
+        if not os.path.isabs(model_code):
+            if model_code.startswith("./"):
+                model_code = model_code[2:]
+            model_code = os.path.join(model_or_path, model_code)
+        import_module_from_path(model_code)
     return kwargs
 
 
