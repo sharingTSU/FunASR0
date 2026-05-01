@@ -1,11 +1,20 @@
 """Initialize funasr package."""
 
 import os
+import sys
 
 dirname = os.path.dirname(__file__)
 version_file = os.path.join(dirname, "version.txt")
 with open(version_file, "r") as f:
     __version__ = f.read().strip()
+
+
+if sys.version_info >= (3, 12):
+    try:
+        from funasr.utils._compat import apply_distutils_compat_patch
+        apply_distutils_compat_patch()
+    except ImportError:
+        pass
 
 
 import importlib
