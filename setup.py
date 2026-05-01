@@ -17,6 +17,7 @@ requirements = {
         "soundfile>=0.12.1",
         "kaldiio>=2.17.0",
         "torch_complex",
+        "packaging>=20.0",
         # "nltk>=3.4.5",
         "sentencepiece",  # train
         "jieba",
